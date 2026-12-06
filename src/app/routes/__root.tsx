@@ -1,9 +1,22 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router'
+import { createRootRoute, Link, Outlet, useLocation } from '@tanstack/react-router'
 import { useAuth0 } from '@auth0/auth0-react'
 import { BottomNav } from '../../components/ui/BottomNav'
 
+const PUBLIC_PATHS = new Set(['/privacy'])
+
 const RootComponent = () => {
+  const { pathname } = useLocation()
   const { isLoading, isAuthenticated, error, loginWithRedirect, logout } = useAuth0()
+
+  if (PUBLIC_PATHS.has(pathname)) {
+    return (
+      <div className="min-h-dvh bg-paper flex flex-col max-w-2xl mx-auto">
+        <main className="flex-1">
+          <Outlet />
+        </main>
+      </div>
+    )
+  }
 
   if (isLoading) {
     return (
@@ -55,6 +68,9 @@ const RootComponent = () => {
         >
           Sign up
         </button>
+        <Link to="/privacy" className="text-xs text-ink-3 underline underline-offset-2">
+          Privacy Policy
+        </Link>
       </div>
     )
   }
