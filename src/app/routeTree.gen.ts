@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TicksRouteImport } from './routes/ticks'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as MeRouteImport } from './routes/me'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as IndexRouteImport } from './routes/index'
@@ -23,6 +24,11 @@ import { Route as AreasAreaIdWallsWallIdRoutesRouteIdTickRouteImport } from './r
 const TicksRoute = TicksRouteImport.update({
   id: '/ticks',
   path: '/ticks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MeRoute = MeRouteImport.update({
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/map': typeof MapRoute
   '/me': typeof MeRoute
+  '/privacy': typeof PrivacyRoute
   '/ticks': typeof TicksRoute
   '/areas/$areaId': typeof AreasAreaIdRouteWithChildren
   '/ticks/all': typeof TicksAllRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/map': typeof MapRoute
   '/me': typeof MeRoute
+  '/privacy': typeof PrivacyRoute
   '/ticks': typeof TicksRoute
   '/areas/$areaId': typeof AreasAreaIdRouteWithChildren
   '/ticks/all': typeof TicksAllRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/map': typeof MapRoute
   '/me': typeof MeRoute
+  '/privacy': typeof PrivacyRoute
   '/ticks': typeof TicksRoute
   '/areas/$areaId': typeof AreasAreaIdRouteWithChildren
   '/ticks_/all': typeof TicksAllRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/'
     | '/map'
     | '/me'
+    | '/privacy'
     | '/ticks'
     | '/areas/$areaId'
     | '/ticks/all'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/'
     | '/map'
     | '/me'
+    | '/privacy'
     | '/ticks'
     | '/areas/$areaId'
     | '/ticks/all'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/'
     | '/map'
     | '/me'
+    | '/privacy'
     | '/ticks'
     | '/areas/$areaId'
     | '/ticks_/all'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MapRoute: typeof MapRoute
   MeRoute: typeof MeRoute
+  PrivacyRoute: typeof PrivacyRoute
   TicksRoute: typeof TicksRoute
   AreasAreaIdRoute: typeof AreasAreaIdRouteWithChildren
   TicksAllRoute: typeof TicksAllRoute
@@ -166,6 +179,13 @@ declare module '@tanstack/react-router' {
       path: '/ticks'
       fullPath: '/ticks'
       preLoaderRoute: typeof TicksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/me': {
@@ -270,6 +290,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MapRoute: MapRoute,
   MeRoute: MeRoute,
+  PrivacyRoute: PrivacyRoute,
   TicksRoute: TicksRoute,
   AreasAreaIdRoute: AreasAreaIdRouteWithChildren,
   TicksAllRoute: TicksAllRoute,
